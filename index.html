@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JIDERCON INGENIEROS</title>
+  <meta name="description" content="JIDERCON INGENIEROS — Empresa constructora en Chiclayo, con proyectos de ingeniería y construcción de obras civiles de calidad.">
+  <meta name="keywords" content="construcción, ingeniería, proyectos, obras civiles">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <style>
+    :root {
+      --accent: #0f766e;
+      --dark: #092236;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --background: #f5f7fb;
+      --blue: #3498db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: var(--background);
+      color: var(--dark);
+    }
+    a { color: inherit; text-decoration: none; }
+    
+    header {
+      background: linear-gradient(90deg, #0b4b6f, #0f766e);
+      color: white;
+      padding: 36px 0 18px 0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e, #0ea5a3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 32px;
+      font-family: 'Noto Serif', serif;
+    }
+    .site-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .slogan {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 4px;
+      letter-spacing: 0.4px;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.95);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 0;
+    }
+    .hero-left h1 {
+      font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+      margin: 0 0 12px 0;
+    }
+    .hero-left p.lead {
+      color: var(--muted);
+      margin: 0 0 18px 0;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(15, 118, 110, 0.12);
+      color: var(--accent);
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.04);
+      transition: transform 0.28s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card h3 {
+      margin: 8px 0 6px 0;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .project {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .project img {
+      display: block;
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    /* Contact */
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .contact-card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.04);
+    }
+    .muted {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 30px;
+    }
+
+    /* Floating WhatsApp button */
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      background: #25d366;
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.18);
+      transition: transform 0.18s;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-6px);
+    }
+    .whatsapp-float img {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .services, .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        <!-- Logotipo con "JI" en Noto Serif 700 -->
+        <div class="logo">JI</div>
+        <div>
+          <div class="site-title">JIDERCON INGENIEROS </div>
+          <div class="slogan">CONSTRUYENDO CONFIANZA, EDIFICANDO FUTURO</div>
+        </div>
+      </div>
+
+      <nav style="margin-top:14px;display:flex;align-items:center;justify-content:space-between">
+        <div class="nav-left muted">Constructora</div>
+        <div class="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-left">
+        <span class="tag">Construcción • Ingeniería • Supervisión</span>
+        <h1 class="reveal">JIDERCON INGENIEROS E.I.R.L</h1>
+        <p class="lead muted reveal">Somos una empresa peruana especializada en obras civiles, movimiento de tierras y proyectos de ingeniería. Nos dedicamos a ofrecer soluciones de alta calidad, seguridad y cumplimiento de plazos y costos, contribuyendo al desarrollo social urbano y rural. Priorizamos un entorno laboral saludable y la comunicación eficiente entre todas nuestras áreas, garantizando así el éxito en cada proyecto.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary" href="https://wa.me/51900395040?text=Hola%2C%20soy%20%5BTu%20nombre%5D%20y%20quiero%20informaci%C3%B3n%20sobre%20servicios%20de%20construcci%C3%B3n%20en%20Chiclayo." target="_blank" rel="noopener">Contactar por WhatsApp</a>
+          <a class="btn btn-outline" href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <!-- Imagen Corregida -->
+        <img src="https://images.unsplash.com/photo-1433840496881-cbd845929862?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Obra de construcción" loading="lazy" style="object-fit: cover; height: 260px; width: 100%; border-radius: 8px;">
+        <div style="margin-top:12px">
+          <strong>Proyectos ejecutados</strong>
+          <p class="muted" style="margin:6px 0 0">Obras residenciales, infraestructura y rehabilitación estructural con control técnico.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicios">
+      <h2 class="reveal">Nuestros Servicios</h2>
+      <div class="services">
+        <div class="card reveal">
+          <div style="font-size:34px">🏗️</div>
+          <h3>Construcción</h3>
+          <p>Edificaciones residenciales y comerciales con control de calidad y seguridad.</p>
+        </div>
+        <div class="card reveal">
+          <div style="font-size:34px">📐</div>
+          <h3>Ingeniería y Diseño</h3>
+          <p>Proyectos estructurales, diseño y cálculo con normas vigentes.</p>
+        </div>
+        <div class="card reveal">
+          <div style="font-size:34px">🔍</div>
+          <h3>Supervisión Técnica</h3>
+          <p>Control de ejecución, pruebas de calidad y supervisión de obra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="proyectos">
+      <h2 class="reveal">Proyectos destacados</h2>
+      <div class="projects">
+        <article class="project reveal">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto 1" loading="lazy">
+          <div style="padding:10px">
+            <strong>Edificación residencial</strong>
+            <p class="muted" style="margin:6px 0 0">Viviendas multifamiliares con control de calidad integral.</p>
+          </div>
+        </article>
+        <article class="project reveal">
+          <img src="https://images.unsplash.com/photo-1668642411999-ee03413d7038?q=80&w=1342&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto 2" loading="lazy">
+          <div style="padding:10px">
+            <strong>Rehabilitación estructural</strong>
+            <p class="muted" style="margin:6px 0 0">Refuerzos estructurales y modernización de edificios.</p>
+          </div>
+        </article>
+        <article class="project reveal">
+          <img src="https://images.unsplash.com/photo-1575281923032-f40d94ef6160?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Proyecto 3" loading="lazy">
+          <div style="padding:10px">
+            <strong>Obra civil pública</strong>
+            <p class="muted" style="margin:6px 0 0">Infraestructura y urbanización cumpliendo normativas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto" style="margin-top:32px">
+      <h2 class="reveal">Contacto</h2>
+      <div class="contact">
+        <form class="contact-card reveal" action="https://formspree.io/f/mdkdbewv" method="POST">
+          <label class="muted">Nombre</label>
+          <input required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #e6eef0" name="nombre">
+          <label class="muted">Correo</label>
+          <input type="email" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #e6eef0" name="email">
+          <label class="muted">Mensaje</label>
+          <textarea required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #e6eef0" name="mensaje" rows="5"></textarea>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+            <button class="btn btn-primary" type="submit" style="background:var(--accent);border:none;color:white;padding:10px 14px;border-radius:8px">Enviar mensaje</button>
+          </div>
+        </form>
+
+        <aside class="contact-card reveal">
+          <h3>Visítanos</h3>
+          <p class="muted">📍 Chiclayo, Perú</p>
+          <p class="muted">📞 <strong>+51 940 696 231</strong></p>
+          <p class="muted">✉ <strong>oliveraj2681@gmail.com</strong></p>
+          <div style="margin-top:10px">
+            <strong>Horario</strong>
+            <p class="muted" style="margin:6px 0 0">Lun - Vie: 08:00 - 18:00</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>&copy; <span id="year"></span> JIDERCON INGENIEROS — Todos los derechos reservados</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Botón flotante WhatsApp (mensaje prellenado) -->
+  <a class="whatsapp-float" href="https://wa.me/51900395040?text=Hola%2C%20soy%20%5BTu%20nombre%5D%20y%20quiero%20informaci%C3%B3n%20sobre%20servicios%20de%20construcci%C3%B3n%20en%20Chiclayo." target="_blank" rel="noopener">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <!-- Scripts -->
+  <script>
+    // año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
